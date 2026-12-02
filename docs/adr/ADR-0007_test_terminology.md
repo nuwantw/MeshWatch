@@ -1,4 +1,4 @@
-# ADR-0007: Testing Strategy
+# ADR-0007: Testing Terminology
 
 - **Status:** Proposed
 - **Date:** 2026-12-02
