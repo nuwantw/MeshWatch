@@ -22,7 +22,17 @@ e.g. database access...
   e.g. from sensor data to the user interface.
 - **Acceptance tests:** Verify that the acceptance criteria
   of a user story are fulfilled.
+  
+### 2. Test Structure
 
+Tests will be organized into separate folders based on their testing level:
+
+- `tests/unit/` – unit tests
+- `tests/integration/` – integration tests
+- `tests/contract/` – contract tests
+- `tests/e2e/` – end-to-end tests
+
+This structure keeps tests organized and makes it easier to find and run tests for each level.
 
 ## References
 
