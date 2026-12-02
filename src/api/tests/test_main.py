@@ -1,4 +1,6 @@
 
+from datetime import datetime, timedelta, timezone
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -42,6 +44,37 @@ def test_report_and_list_status():
 
     assert result.status_code == 200
     assert result.json()[0]["device_id"] == "node-1"
+
+
+def test_node_status_reports_online_and_offline(monkeypatch):
+    monkeypatch.setenv("MESHWATCH_STATUS_TIMEOUT", "30")
+    now = datetime.now(timezone.utc)
+
+    client.post(
+        "/devices/status",
+        json={
+            "device_id": "online-node",
+            "online": False,
+            "rssi": -55,
+            "last_seen": (now - timedelta(seconds=1)).isoformat(),
+        },
+    )
+    client.post(
+        "/devices/status",
+        json={
+            "device_id": "offline-node",
+            "online": True,
+            "rssi": -80,
+            "last_seen": (now - timedelta(seconds=60)).isoformat(),
+        },
+    )
+
+    statuses = {
+        status["device_id"]: status["online"]
+        for status in client.get("/devices/status").json()
+    }
+
+    assert statuses == {"online-node": True, "offline-node": False}
 
 
 def test_invalid_status_payload():
