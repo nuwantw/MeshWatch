@@ -23,6 +23,7 @@ e.g. database access...
 - **Acceptance tests:** Verify that the acceptance criteria
   of a user story are fulfilled.
 
+
 ## References
 
 - The Test Pyramid:
