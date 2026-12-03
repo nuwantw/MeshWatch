@@ -1,0 +1,8 @@
+{
+    "reading_id": "test-reading-1",
+    "device_id": "test-node",
+    "timestamp": "2026-12-03T12:00:00+00:00",
+    "temperature_c": 24.5,
+    "humidity_percent": 50.0,
+    "light_lux": 300.0
+}
