@@ -61,12 +61,40 @@ Web Dashboard
 
 ## 3. Test Planning
 
-| Component / Boundary | What could break? | Test level |
-|---|---|---|
-| Simulated IoT Devices / Sensors | Incorrect sensor values | Unit |
-| Node Communication | Incorrect processing of sensor data | Unit |
-| Simulated Sensors to Node Communication | Incorrect data format | Contract |
-| Node Communication to Data Storage | Data cannot be stored correctly | Integration |
-| Data Storage to FastAPI | Stored data cannot be retrieved | Integration |
-| FastAPI to Web Dashboard | Incorrect API response format | Contract |
-| Complete System | Sensor data is not displayed correctly | End-to-end |
+| Component / Boundary | What could break? | Test level | Issue |
+|---|---|---|---|
+| Simulated IoT Devices / Sensors | Incorrect sensor values | Unit | #69 |
+| Node Communication | Incorrect processing of sensor data | Unit | #69 |
+| Simulated Sensors to Node Communication | Incorrect data format | Contract | #71 |
+| Node Communication to Data Storage | Data cannot be stored correctly | Integration | #70 |
+| Data Storage to FastAPI | Stored data cannot be retrieved | Integration | #70 |
+| FastAPI to Web Dashboard | Incorrect API response format | Contract | #71 |
+| Complete System | Sensor data is not displayed correctly | End-to-end | #72 |
+
+## 4. Target Test Pyramid
+
+| Test level | Target number of tests |
+|---|---:|
+| Unit | 10 |
+| Integration | 5 |
+| Contract | 5 |
+| End-to-end | 1 |
+
+## 5. Test Execution
+
+All tests in the root test directory can be executed using one command:
+
+`python -m pytest tests/`
+
+Individual test levels can be executed using:
+
+- Unit: `python -m pytest tests/unit/`
+- Integration: `python -m pytest tests/integration/`
+- Contract: `python -m pytest tests/contract/`
+- End-to-end: `python -m pytest tests/e2e/`
+
+## 6. Contract Management
+
+The shared telemetry contract is defined in `contracts/telemetry-v1.json`.
+
+Changes to the contract must be agreed upon by the provider and consumer team members and communicated through a GitHub pull request.
