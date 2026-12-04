@@ -68,6 +68,7 @@ Web Dashboard
 | Node Communication | Incorrect processing of sensor data | Unit | #69 |
 | Simulated Sensors to Node Communication | Incorrect data format | Contract | #71 |
 | Node Communication to Data Storage | Data cannot be stored correctly | Integration | #70 |
+| Device status storage | An updated device status is lost or stored alongside the previous status | Integration | #78 |
 | Data Storage to FastAPI | Stored data cannot be retrieved | Integration | #70 |
 | FastAPI to Web Dashboard | Incorrect API response format | Contract | #71 |
 | Complete System | Sensor data is not displayed correctly | End-to-end | #72 |
