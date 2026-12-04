@@ -67,6 +67,7 @@ Web Dashboard
 | Sensor simulator humidity | Generated humidity does not respect the 30–80% limits | Unit | #76 |
 | Node Communication | Incorrect processing of sensor data | Unit | #69 |
 | Simulated Sensors to Node Communication | Incorrect data format | Contract | #71 |
+| Sensor reading timestamp | A reading with an invalid timestamp is accepted | Contract | #80 |
 | Node Communication to Data Storage | Data cannot be stored correctly | Integration | #70 |
 | Device status storage | An updated device status is lost or stored alongside the previous status | Integration | #78 |
 | Data Storage to FastAPI | Stored data cannot be retrieved | Integration | #70 |
