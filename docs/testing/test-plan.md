@@ -64,6 +64,7 @@ Web Dashboard
 | Component / Boundary | What could break? | Test level | Issue |
 |---|---|---|---|
 | Simulated IoT Devices / Sensors | Incorrect sensor values | Unit | #69 |
+| Sensor simulator humidity | Generated humidity does not respect the 30–80% limits | Unit | #76 |
 | Node Communication | Incorrect processing of sensor data | Unit | #69 |
 | Simulated Sensors to Node Communication | Incorrect data format | Contract | #71 |
 | Node Communication to Data Storage | Data cannot be stored correctly | Integration | #70 |
