@@ -118,6 +118,13 @@ async def report_status(status: DeviceStatus):
     return stored
 
 
+def is_node_online(last_seen: datetime, now: datetime, timeout_seconds: float) -> bool:
+    """A node is online if it reported within the timeout. Timestamps without timezone count as UTC."""
+    if last_seen.tzinfo is None:
+        last_seen = last_seen.replace(tzinfo=timezone.utc)
+    return (now - last_seen).total_seconds() <= timeout_seconds
+
+
 @app.get("/devices/status")
 async def list_status():
     now = datetime.now(timezone.utc)
@@ -127,8 +134,7 @@ async def list_status():
         last_seen = status.last_seen
         online = status.online
         if last_seen:
-            normalized = last_seen if last_seen.tzinfo else last_seen.replace(tzinfo=timezone.utc)
-            online = (now - normalized).total_seconds() <= timeout_seconds
+            online = is_node_online(last_seen, now, timeout_seconds)
         statuses.append(status.model_copy(update={"online": online}))
     return statuses
 
